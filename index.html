@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Thiệp Mời Thảo 💖</title>
+
+  <!-- GOOGLE FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- FONT AWESOME -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      width:100%;
+      height:100vh;
+      overflow:hidden;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-family:'Quicksand', sans-serif;
+
+      background:
+      linear-gradient(
+        135deg,
+        #ffd6e7,
+        #ffe3ec,
+        #ffe8d6
+      );
+
+      position:relative;
+    }
+
+    /* FLOATING HEART */
+
+    .bg-heart{
+      position:absolute;
+      color:#ff8fab;
+      font-size:18px;
+      opacity:.2;
+      animation:float 10s linear infinite;
+    }
+
+    @keyframes float{
+
+      from{
+        transform:translateY(100vh);
+      }
+
+      to{
+        transform:translateY(-120vh);
+      }
+
+    }
+
+    /* CARD */
+
+    .card{
+
+      width:90%;
+      max-width:720px;
+
+      padding:55px 40px;
+
+      border-radius:35px;
+
+      background:rgba(255,255,255,.25);
+
+      backdrop-filter:blur(12px);
+
+      border:2px solid rgba(255,255,255,.45);
+
+      box-shadow:0 15px 40px rgba(255,105,135,.25);
+
+      text-align:center;
+
+      position:relative;
+
+      z-index:5;
+
+      animation:showCard .8s ease;
+
+    }
+
+    @keyframes showCard{
+
+      from{
+        opacity:0;
+        transform:translateY(40px) scale(.8);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+      }
+
+    }
+
+    .title{
+
+      font-family:'Pacifico', cursive;
+      font-size:3rem;
+      color:#ff4f87;
+
+      margin-bottom:30px;
+
+    }
+
+    .title i{
+      font-size:2.4rem;
+      margin-left:10px;
+      color:#ff2f74;
+      animation:pulse 1.5s infinite;
+    }
+
+    .message{
+
+      font-size:1.3rem;
+      color:#7a5160;
+
+      line-height:2;
+
+      margin-bottom:50px;
+
+      font-weight:700;
+
+    }
+
+    .message i{
+
+      color:#ff5c8a;
+      margin:0 4px;
+      animation:softFloat 2s ease-in-out infinite;
+
+    }
+
+    @keyframes pulse{
+
+      0%{
+        transform:scale(1);
+      }
+
+      50%{
+        transform:scale(1.2);
+      }
+
+      100%{
+        transform:scale(1);
+      }
+
+    }
+
+    @keyframes softFloat{
+
+      0%{
+        transform:translateY(0);
+      }
+
+      50%{
+        transform:translateY(-4px);
+      }
+
+      100%{
+        transform:translateY(0);
+      }
+
+    }
+
+    /* BUTTON AREA */
+
+    .button-area{
+
+      width:100%;
+      height:180px;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      position:relative;
+
+    }
+
+    .btn-wrap{
+
+      width:400px;
+      height:120px;
+
+      position:relative;
+
+    }
+
+    button{
+
+      border:none;
+
+      padding:16px 36px;
+
+      border-radius:999px;
+
+      font-size:1.05rem;
+
+      cursor:pointer;
+
+      position:absolute;
+
+      font-family:'Quicksand', sans-serif;
+
+      font-weight:700;
+
+      transition:.25s;
+
+      user-select:none;
+
+    }
+
+    button i{
+      margin-left:8px;
+    }
+
+    /* YES */
+
+    #yesBtn{
+
+      left:25px;
+      top:30px;
+
+      background:#ff4f87;
+      color:white;
+
+      box-shadow:0 10px 20px rgba(255,79,135,.35);
+
+    }
+
+    #yesBtn:hover{
+
+      transform:scale(1.08);
+
+      background:#ff2f74;
+
+    }
+
+    /* NO */
+
+    #noBtn{
+
+      right:25px;
+      top:30px;
+
+      background:white;
+
+      color:#ff4f87;
+
+      border:2px solid #ff9fbc;
+
+      box-shadow:0 8px 18px rgba(255,255,255,.5);
+
+    }
+
+    /* PAGE 2 */
+
+    .page2{
+
+      position:fixed;
+      inset:0;
+
+      display:none;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+
+      overflow:hidden;
+
+      background:
+      radial-gradient(
+        circle,
+        #ffd1dc,
+        #ffb3c6,
+        #ff8fab
+      );
+
+    }
+
+    /* HEART */
+
+    .heart{
+
+      width:160px;
+      height:160px;
+
+      background:#ff2f74;
+
+      transform:rotate(45deg);
+
+      position:relative;
+
+      animation:heartbeat 1s infinite;
+
+      box-shadow:0 0 50px rgba(255,47,116,.45);
+
+    }
+
+    .heart::before,
+    .heart::after{
+
+      content:'';
+
+      position:absolute;
+
+      width:160px;
+      height:160px;
+
+      background:#ff2f74;
+
+      border-radius:50%;
+
+    }
+
+    .heart::before{
+      top:-80px;
+      left:0;
+    }
+
+    .heart::after{
+      left:-80px;
+      top:0;
+    }
+
+    @keyframes heartbeat{
+
+      0%{
+        transform:rotate(45deg) scale(1);
+      }
+
+      50%{
+        transform:rotate(45deg) scale(1.13);
+      }
+
+      100%{
+        transform:rotate(45deg) scale(1);
+      }
+
+    }
+
+    .love-text{
+
+      margin-top:80px;
+
+      font-size:2.5rem;
+
+      color:white;
+
+      text-align:center;
+
+      font-family:'Pacifico', cursive;
+
+      text-shadow:0 5px 15px rgba(0,0,0,.15);
+
+      line-height:1.6;
+
+    }
+
+    .love-text i{
+
+      margin:0 10px;
+      color:#fff;
+
+    }
+
+    /* FIREWORK */
+
+    .firework{
+
+      position:absolute;
+
+      width:10px;
+      height:10px;
+
+      border-radius:50%;
+
+      animation:boom 1.3s linear forwards;
+
+    }
+
+    @keyframes boom{
+
+      from{
+        transform:scale(0);
+        opacity:1;
+      }
+
+      to{
+        transform:scale(18);
+        opacity:0;
+      }
+
+    }
+
+    @media(max-width:600px){
+
+      .title{
+        font-size:2.2rem;
+      }
+
+      .message{
+        font-size:1rem;
+      }
+
+      .btn-wrap{
+        width:100%;
+      }
+
+      .love-text{
+        font-size:1.8rem;
+      }
+
+    }
+    @media (max-width: 1024px){
+
+.card{
+  width:92%;
+  padding:45px 30px;
+}
+
+.title{
+  font-size:2.6rem;
+}
+
+.message{
+  font-size:1.15rem;
+  line-height:1.9;
+}
+
+.btn-wrap{
+  width:100%;
+  max-width:360px;
+}
+
+.love-text{
+  width:85%;
+  font-size:2rem;
+  line-height:1.7;
+}
+
+.heart{
+  width:140px;
+  height:140px;
+}
+
+.heart::before,
+.heart::after{
+  width:140px;
+  height:140px;
+}
+
+.heart::before{
+  top:-70px;
+}
+
+.heart::after{
+  left:-70px;
+}
+
+}
+
+
+/* iPad dọc + điện thoại lớn */
+@media (max-width: 768px){
+
+body{
+  padding:20px;
+  overflow:hidden;
+}
+
+.card{
+
+  width:100%;
+
+  padding:
+  40px
+  24px;
+
+  border-radius:28px;
+
+}
+
+.title{
+
+  font-size:2.2rem;
+  line-height:1.4;
+
+}
+
+.title i{
+  font-size:1.8rem;
+}
+
+.message{
+
+  font-size:1rem;
+
+  line-height:2;
+
+  margin-bottom:40px;
+
+}
+
+.button-area{
+  height:160px;
+}
+
+.btn-wrap{
+
+  width:100%;
+  max-width:320px;
+
+  height:120px;
+
+}
+
+button{
+
+  padding:
+  14px
+  24px;
+
+  font-size:.95rem;
+
+}
+
+#yesBtn{
+  left:10px;
+}
+
+#noBtn{
+  right:10px;
+}
+
+.love-text{
+
+  width:90%;
+
+  font-size:1.6rem;
+
+  line-height:1.8;
+
+  margin-top:60px;
+
+}
+
+.heart{
+
+  width:120px;
+  height:120px;
+
+}
+
+.heart::before,
+.heart::after{
+
+  width:120px;
+  height:120px;
+
+}
+
+.heart::before{
+  top:-60px;
+}
+
+.heart::after{
+  left:-60px;
+}
+
+}
+
+
+/* Điện thoại nhỏ */
+@media (max-width: 480px){
+
+.card{
+
+  padding:
+  32px
+  18px;
+
+  border-radius:24px;
+
+}
+
+.title{
+
+  font-size:1.8rem;
+
+  margin-bottom:22px;
+
+}
+
+.title i{
+  font-size:1.5rem;
+}
+
+.message{
+
+  font-size:.93rem;
+
+  line-height:1.9;
+
+  margin-bottom:32px;
+
+}
+
+.button-area{
+  height:140px;
+}
+
+.btn-wrap{
+  height:100px;
+}
+
+button{
+
+  padding:
+  12px
+  20px;
+
+  font-size:.85rem;
+
+}
+
+#yesBtn{
+  top:20px;
+  left:0;
+}
+
+#noBtn{
+  top:20px;
+  right:0;
+}
+
+.love-text{
+
+  width:92%;
+
+  font-size:1.25rem;
+
+  line-height:1.9;
+
+  margin-top:50px;
+
+}
+
+.heart{
+
+  width:95px;
+  height:95px;
+
+}
+
+.heart::before,
+.heart::after{
+
+  width:95px;
+  height:95px;
+
+}
+
+.heart::before{
+  top:-47px;
+}
+
+.heart::after{
+  left:-47px;
+}
+
+.bg-heart{
+  font-size:12px !important;
+}
+
+}
+
+
+/* Điện thoại siêu nhỏ */
+@media (max-width: 360px){
+
+.title{
+  font-size:1.55rem;
+}
+
+.message{
+  font-size:.82rem;
+}
+
+button{
+  font-size:.78rem;
+  padding:10px 16px;
+}
+
+.love-text{
+  font-size:1.05rem;
+}
+
+}
+
+  </style>
+</head>
+
+<body>
+
+  <!-- FLOATING ICONS -->
+
+  <script>
+
+    for(let i=0;i<35;i++){
+
+      const heart=document.createElement('i');
+
+      heart.classList.add(
+        'fa-solid',
+        'fa-heart',
+        'bg-heart'
+      );
+
+      heart.style.left=Math.random()*100+'vw';
+
+      heart.style.animationDuration=
+      (6+Math.random()*8)+'s';
+
+      heart.style.fontSize=
+      (12+Math.random()*20)+'px';
+
+      heart.style.opacity=Math.random();
+
+      document.body.appendChild(heart);
+
+    }
+
+  </script>
+
+  <!-- CARD -->
+
+  <div class="card" id="card">
+
+    <div class="title">
+      Thảo yêu oiiii
+      <i class="fa-solid fa-heart"></i>
+    </div>
+
+    <div class="message">
+
+      Cục dàng đi ăn sinh nhật với anh nha
+      <i class="fa-solid fa-cake-candles"></i>
+
+      <br>
+
+      Hẹn em yêu vào Thứ bảyyyy
+      <i class="fa-solid fa-heart-circle-check"></i>
+
+      <br>
+
+      Đi với anh nhaaaa
+      <i class="fa-solid fa-sparkles"></i>
+
+    </div>
+
+    <div class="button-area">
+
+      <div class="btn-wrap" id="wrap">
+
+        <button id="yesBtn">
+          Đồng ý
+          <i class="fa-solid fa-heart"></i>
+        </button>
+
+        <button id="noBtn">
+          Hong chịu
+          <i class="fa-solid fa-face-grin-squint-tears"></i>
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- PAGE 2 -->
+
+  <div class="page2" id="page2">
+
+    <div class="heart"></div>
+
+    <div class="love-text">
+
+      Cảm ơn cục dàng của anh đã đồng ý
+      <i class="fa-solid fa-heart"></i>
+
+      <br>
+
+      Chúc em yêu sinh nhật vui vẻ, yêu em nhiều lắmmmm. Hẹn gặp em vào Thứ Bảy
+
+    </div>
+
+  </div>
+
+  <script>
+
+    const noBtn=document.getElementById('noBtn');
+    const yesBtn=document.getElementById('yesBtn');
+
+    const wrap=document.getElementById('wrap');
+
+    const card=document.getElementById('card');
+    const page2=document.getElementById('page2');
+
+    let hoverCount=0;
+
+    // BUTTON CHẠY
+
+    noBtn.addEventListener('mouseenter',()=>{
+
+      hoverCount++;
+
+      // hover 3 lần biến mất
+
+      if(hoverCount >= 3){
+
+        noBtn.style.transition='.5s';
+
+        noBtn.style.opacity='0';
+
+        noBtn.style.transform='scale(.3)';
+
+        setTimeout(()=>{
+          noBtn.style.display='none';
+        },500);
+
+        return;
+      }
+
+      const maxX=
+      wrap.clientWidth - noBtn.offsetWidth;
+
+      const maxY=
+      wrap.clientHeight - noBtn.offsetHeight;
+
+      const randomX=
+      Math.floor(Math.random()*maxX);
+
+      const randomY=
+      Math.floor(Math.random()*maxY);
+
+      noBtn.style.left=randomX+'px';
+
+      noBtn.style.top=randomY+'px';
+
+      noBtn.style.right='unset';
+
+    });
+
+    // CLICK ĐỒNG Ý
+
+    yesBtn.addEventListener('click',()=>{
+
+      card.style.opacity='0';
+      card.style.transform='scale(.8)';
+
+      setTimeout(()=>{
+
+        card.style.display='none';
+
+        page2.style.display='flex';
+
+        createFireworks();
+
+      },500);
+
+    });
+
+    // FIREWORK
+
+    function createFireworks(){
+
+      setInterval(()=>{
+
+        const fire=document.createElement('div');
+
+        fire.classList.add('firework');
+
+        fire.style.left=
+        Math.random()*100+'vw';
+
+        fire.style.top=
+        Math.random()*100+'vh';
+
+        const colors=[
+          '#ffffff',
+          '#ff2f74',
+          '#ffd166',
+          '#ff85a1',
+          '#fff176'
+        ];
+
+        fire.style.background=
+        colors[
+          Math.floor(
+            Math.random()*colors.length
+          )
+        ];
+
+        page2.appendChild(fire);
+
+        setTimeout(()=>{
+          fire.remove();
+        },1300);
+
+      },180);
+
+    }
+
+  </script>
+
+</body>
+</html>
